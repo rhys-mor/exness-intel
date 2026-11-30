@@ -118,8 +118,13 @@ def cross_asset() -> dict:
             continue
         last, prev = float(df["close"].iloc[-1]), float(df["close"].iloc[-2])
         ch5 = float(df["close"].iloc[-1] - df["close"].iloc[-6])
+        as_of_date = df.index[-1]
+        if hasattr(as_of_date, "strftime"):
+            as_of_str = as_of_date.strftime("%Y-%m-%d")
+        else:
+            as_of_str = str(as_of_date).split("T")[0]
         out[name] = {"last": round(last, 3), "d1_change": round(last - prev, 3), "w1_change": round(ch5, 3),
-                     "as_of": df.index[-1].strftime("%Y-%m-%d"),
+                     "as_of": as_of_str,
                      "trend_20d": "up" if last > df["close"].iloc[-20:].mean() else "down"}
     return out
 
